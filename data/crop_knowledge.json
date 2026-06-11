@@ -1,0 +1,28 @@
+{
+  "crops": {
+    "rice": {"family": "poaceae", "nitrogen_fixer": false, "nutrient_demand": "N-heavy", "water_need": "high", "pest_risk": "medium", "good_follow_crops": ["wheat", "chickpea", "lentil", "mustard"]},
+    "maize": {"family": "poaceae", "nitrogen_fixer": false, "nutrient_demand": "N-heavy", "water_need": "medium", "pest_risk": "medium", "good_follow_crops": ["soybean", "chickpea", "wheat", "potato"]},
+    "chickpea": {"family": "legume", "nitrogen_fixer": true, "nutrient_demand": "P-heavy", "water_need": "low", "pest_risk": "low", "good_follow_crops": ["wheat", "rice", "maize", "mustard"]},
+    "kidneybeans": {"family": "legume", "nitrogen_fixer": true, "nutrient_demand": "balanced", "water_need": "medium", "pest_risk": "medium", "good_follow_crops": ["maize", "wheat", "rice"]},
+    "pigeonpeas": {"family": "legume", "nitrogen_fixer": true, "nutrient_demand": "balanced", "water_need": "low", "pest_risk": "low", "good_follow_crops": ["wheat", "rice", "maize"]},
+    "mothbeans": {"family": "legume", "nitrogen_fixer": true, "nutrient_demand": "balanced", "water_need": "low", "pest_risk": "low", "good_follow_crops": ["wheat", "mustard", "cotton"]},
+    "mungbean": {"family": "legume", "nitrogen_fixer": true, "nutrient_demand": "balanced", "water_need": "low", "pest_risk": "low", "good_follow_crops": ["rice", "maize", "cotton"]},
+    "blackgram": {"family": "legume", "nitrogen_fixer": true, "nutrient_demand": "balanced", "water_need": "low", "pest_risk": "low", "good_follow_crops": ["rice", "maize", "cotton"]},
+    "lentil": {"family": "legume", "nitrogen_fixer": true, "nutrient_demand": "P-heavy", "water_need": "low", "pest_risk": "low", "good_follow_crops": ["rice", "wheat", "maize"]},
+    "pomegranate": {"family": "fruit", "nitrogen_fixer": false, "nutrient_demand": "K-heavy", "water_need": "low", "pest_risk": "medium", "good_follow_crops": ["chickpea", "lentil", "wheat"]},
+    "banana": {"family": "fruit", "nitrogen_fixer": false, "nutrient_demand": "K-heavy", "water_need": "high", "pest_risk": "medium", "good_follow_crops": ["legumes", "maize"]},
+    "mango": {"family": "fruit", "nitrogen_fixer": false, "nutrient_demand": "K-heavy", "water_need": "medium", "pest_risk": "medium", "good_follow_crops": ["chickpea", "lentil", "cowpea"]},
+    "grapes": {"family": "fruit", "nitrogen_fixer": false, "nutrient_demand": "K-heavy", "water_need": "medium", "pest_risk": "high", "good_follow_crops": ["chickpea", "mustard", "wheat"]},
+    "watermelon": {"family": "cucurbit", "nitrogen_fixer": false, "nutrient_demand": "balanced", "water_need": "high", "pest_risk": "medium", "good_follow_crops": ["chickpea", "lentil", "wheat"]},
+    "muskmelon": {"family": "cucurbit", "nitrogen_fixer": false, "nutrient_demand": "balanced", "water_need": "high", "pest_risk": "medium", "good_follow_crops": ["chickpea", "lentil", "maize"]},
+    "apple": {"family": "fruit", "nitrogen_fixer": false, "nutrient_demand": "K-heavy", "water_need": "medium", "pest_risk": "medium", "good_follow_crops": ["chickpea", "lentil", "clover"]},
+    "orange": {"family": "fruit", "nitrogen_fixer": false, "nutrient_demand": "K-heavy", "water_need": "medium", "pest_risk": "medium", "good_follow_crops": ["chickpea", "lentil", "cowpea"]},
+    "papaya": {"family": "fruit", "nitrogen_fixer": false, "nutrient_demand": "N-heavy", "water_need": "medium", "pest_risk": "medium", "good_follow_crops": ["chickpea", "lentil", "beans"]},
+    "coconut": {"family": "palm", "nitrogen_fixer": false, "nutrient_demand": "K-heavy", "water_need": "high", "pest_risk": "low", "good_follow_crops": ["legumes", "banana"]},
+    "cotton": {"family": "fiber", "nitrogen_fixer": false, "nutrient_demand": "N-heavy", "water_need": "medium", "pest_risk": "high", "good_follow_crops": ["wheat", "chickpea", "lentil", "mungbean"]},
+    "jute": {"family": "fiber", "nitrogen_fixer": false, "nutrient_demand": "N-heavy", "water_need": "high", "pest_risk": "low", "good_follow_crops": ["potato", "wheat", "mustard"]},
+    "coffee": {"family": "beverage", "nitrogen_fixer": false, "nutrient_demand": "N-heavy", "water_need": "high", "pest_risk": "medium", "good_follow_crops": ["legumes", "shade_trees"]}
+  },
+  "legume_bonus_crops": ["chickpea", "kidneybeans", "pigeonpeas", "mothbeans", "mungbean", "blackgram", "lentil"],
+  "n_depleting_crops": ["rice", "maize", "cotton", "jute", "coffee", "banana", "papaya"]
+}

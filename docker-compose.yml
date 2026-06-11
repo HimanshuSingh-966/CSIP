@@ -1,0 +1,64 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: deployment/backend.Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////app/data/app.db
+      CORS_ORIGINS: http://localhost:5173,http://localhost:80,http://web:80
+      MODEL_PATH: /app/models/crop_classifier.joblib
+      MODEL_METADATA_PATH: /app/models/metadata.json
+      FERTILIZER_RULES_PATH: /app/data/fertilizer_rules.json
+      CROP_KNOWLEDGE_PATH: /app/data/crop_knowledge.json
+    volumes:
+      - api_data:/app/data
+
+  web:
+    build:
+      context: .
+      dockerfile: deployment/frontend.Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+
+  db:
+    profiles: [postgres]
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: crop
+      POSTGRES_PASSWORD: crop
+      POSTGRES_DB: crop_soil
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crop -d crop_soil"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api-postgres:
+    profiles: [postgres]
+    build:
+      context: .
+      dockerfile: deployment/backend.Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg2://crop:crop@db:5432/crop_soil
+      CORS_ORIGINS: http://localhost:5173,http://localhost:80,http://web:80
+      MODEL_PATH: /app/models/crop_classifier.joblib
+      MODEL_METADATA_PATH: /app/models/metadata.json
+      FERTILIZER_RULES_PATH: /app/data/fertilizer_rules.json
+      CROP_KNOWLEDGE_PATH: /app/data/crop_knowledge.json
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  api_data:
+  pgdata:

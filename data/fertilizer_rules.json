@@ -1,0 +1,90 @@
+{
+  "nutrient_targets": {
+    "nitrogen": {"low": 40, "optimal_min": 50, "optimal_max": 90, "high": 100},
+    "phosphorus": {"low": 25, "optimal_min": 35, "optimal_max": 70, "high": 85},
+    "potassium": {"low": 20, "optimal_min": 30, "optimal_max": 60, "high": 80}
+  },
+  "ph_bands": {
+    "acidic": {"max": 5.5, "action": "Apply agricultural lime to raise pH toward 6.0-6.8"},
+    "slightly_acidic": {"min": 5.5, "max": 6.0, "action": "Minor lime application may improve nutrient availability"},
+    "optimal": {"min": 6.0, "max": 7.5, "action": "Maintain current pH management"},
+    "alkaline": {"min": 7.5, "action": "Apply elemental sulfur or acidifying fertilizers to lower pH"}
+  },
+  "humidity_bands": {
+    "low": {"max": 40, "issue": "Low moisture stress risk"},
+    "moderate": {"min": 40, "max": 70, "issue": "Adequate humidity for most crops"},
+    "high": {"min": 70, "issue": "Elevated fungal disease risk; improve drainage and canopy airflow"}
+  },
+  "products": {
+    "urea": {
+      "name": "Urea (46-0-0)",
+      "type": "chemical",
+      "npk": [46, 0, 0],
+      "primary_nutrient": "nitrogen",
+      "application_notes": "Split application; incorporate to reduce volatilization. 50-100 kg/ha typical."
+    },
+    "dap": {
+      "name": "DAP (18-46-0)",
+      "type": "chemical",
+      "npk": [18, 46, 0],
+      "primary_nutrient": "phosphorus",
+      "application_notes": "Apply at planting or pre-sowing. 40-80 kg/ha based on soil test."
+    },
+    "mop": {
+      "name": "Muriate of Potash (0-0-60)",
+      "type": "chemical",
+      "npk": [0, 0, 60],
+      "primary_nutrient": "potassium",
+      "application_notes": "Apply before sowing or during early growth. 30-60 kg/ha."
+    },
+    "npk_complex": {
+      "name": "NPK 19-19-19",
+      "type": "chemical",
+      "npk": [19, 19, 19],
+      "primary_nutrient": "balanced",
+      "application_notes": "Balanced starter fertilizer. 50-75 kg/ha for general correction."
+    },
+    "compost": {
+      "name": "Well-decomposed Farmyard Compost",
+      "type": "organic",
+      "npk": [1.5, 1.0, 1.5],
+      "primary_nutrient": "balanced",
+      "application_notes": "5-10 tonnes/ha; improves organic matter and microbial activity over seasons."
+    },
+    "vermicompost": {
+      "name": "Vermicompost",
+      "type": "organic",
+      "npk": [2, 1.5, 1],
+      "primary_nutrient": "nitrogen",
+      "application_notes": "2-4 tonnes/ha; gentle nutrient release and soil structure improvement."
+    },
+    "neem_cake": {
+      "name": "Neem Cake",
+      "type": "organic",
+      "npk": [5, 1, 1],
+      "primary_nutrient": "nitrogen",
+      "application_notes": "200-400 kg/ha; provides N and mild pest suppression."
+    },
+    "agricultural_lime": {
+      "name": "Agricultural Lime (CaCO3)",
+      "type": "amendment",
+      "npk": [0, 0, 0],
+      "primary_nutrient": "ph",
+      "application_notes": "1-3 tonnes/ha depending on buffer capacity; retest pH after 3-6 months."
+    },
+    "elemental_sulfur": {
+      "name": "Elemental Sulfur",
+      "type": "amendment",
+      "npk": [0, 0, 0],
+      "primary_nutrient": "ph",
+      "application_notes": "200-500 kg/ha for alkaline soils; slow-acting acidification."
+    },
+    "gypsum": {
+      "name": "Gypsum (CaSO4)",
+      "type": "amendment",
+      "npk": [0, 0, 0],
+      "primary_nutrient": "structure",
+      "application_notes": "Improves drainage in sodic soils without changing pH significantly."
+    }
+  }
+}
